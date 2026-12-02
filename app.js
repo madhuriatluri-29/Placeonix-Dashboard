@@ -253,4 +253,40 @@ function markRead(id){const n=db.notifications.find(x=>x.id===id&&x.user===curre
 function markAllRead(){db.notifications.filter(n=>n.user===currentUserId).forEach(n=>n.read=true);save();render();toast('All notifications marked as read')}
 
 function resetDemo(){if(!confirm('Reset all dashboard changes and restore the original sample data?'))return;db=JSON.parse(JSON.stringify(SEED));save();currentUserId='u4';currentPage='overview';render();toast('Demo data reset')}
+// Placeonix mobile navigation
+const mobileMenuButton = document.getElementById('mobileMenu');
+const mobileSidebar = document.getElementById('sidebar');
+
+if (mobileMenuButton && mobileSidebar) {
+
+    mobileMenuButton.addEventListener('click', function () {
+        mobileSidebar.classList.toggle('open');
+    });
+
+    // Close sidebar when a navigation option is selected
+    document.querySelectorAll('.sidebar [data-page]').forEach(button => {
+        button.addEventListener('click', function () {
+            mobileSidebar.classList.remove('open');
+        });
+    });
+}
+document.addEventListener('DOMContentLoaded', function () {
+    const menuButton = document.getElementById('mobileMenu');
+    const sidebar = document.getElementById('sidebar');
+
+    if (!menuButton || !sidebar) {
+        console.error('Mobile menu button or sidebar not found');
+        return;
+    }
+
+    menuButton.addEventListener('click', function () {
+        sidebar.classList.toggle('open');
+    });
+
+    sidebar.querySelectorAll('[data-page]').forEach(function (item) {
+        item.addEventListener('click', function () {
+            sidebar.classList.remove('open');
+        });
+    });
+});
 render();
